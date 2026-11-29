@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>invierte en 4 pasos · La Komu</title>
+<meta name="description" content="cómo invertir en la bolsa en 4 pasos, sin ser experto. guía gratuita de @rodrigo.al.millon y La Komu.">
+<meta property="og:title" content="invierte en 4 pasos (sin ser experto)">
+<meta property="og:description" content="de cero a tu primera inversión: broker, qué comprar, depósito y tu primera compra. guía gratuita de La Komu.">
+<meta property="og:image" content="assets/hero-cuaderno.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;700&family=Caveat+Brush&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4EAD0;
+    --paper-dark: #E8D9B0;
+    --ink: #1A1008;
+    --ink-soft: #3A2818;
+    --yellow: #F5D547;
+    --orange: #E07A3C;
+    --green: #4F8A4B;
+    --blue: #2C4A6B;
+    --font-title: 'Caveat Brush', 'Caveat', cursive;
+    --font-body: 'Caveat', 'Patrick Hand', cursive;
+    --font-sub: 'Outfit', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image:
+      radial-gradient(ellipse at top, rgba(255,255,255,.4) 0%, transparent 70%),
+      radial-gradient(circle at 20% 80%, rgba(180,140,80,.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(180,140,80,.08) 0%, transparent 50%);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 22px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 32px 16px 120px; }
+  img.doodle { display: block; max-width: 280px; width: 70%; margin: 8px auto 16px; mix-blend-mode: multiply; }
+  .sub { font-family: var(--font-sub); font-weight: 300; font-size: 14px; color: var(--ink-soft); }
+  p { margin: 0 0 14px; }
+  strong { font-weight: 700; }
+  a { color: var(--blue); }
+
+  /* header */
+  .header { text-align: center; padding-bottom: 22px; border-bottom: 2px dashed var(--ink-soft); margin-bottom: 26px; }
+  .kicker { font-family: var(--font-sub); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 12px; }
+  h1 { font-family: var(--font-title); font-weight: 400; font-size: clamp(42px, 10vw, 62px); line-height: 1.04; margin: 0 0 10px; }
+  .hl { background: var(--yellow); padding: 0 10px; display: inline-block; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 var(--ink); }
+
+  /* progreso */
+  .progress-wrap { position: sticky; top: 0; z-index: 50; background: var(--paper-dark); border-bottom: 2px solid var(--ink); padding: 9px 14px; display: flex; align-items: center; gap: 12px; }
+  .progress-label { font-family: var(--font-sub); font-size: 12px; font-weight: 500; letter-spacing: 1px; white-space: nowrap; }
+  .progress-track { flex: 1; height: 14px; border: 2px solid var(--ink); background: rgba(255,255,255,.5); border-radius: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--green), var(--green) 8px, #5d9c59 8px, #5d9c59 16px); transition: width .45s ease; }
+
+  /* mapa de los 4 pasos */
+  .mapa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 30px; }
+  .mapa a { text-decoration: none; color: var(--ink); background: rgba(255,255,255,.55); border: 2px solid var(--ink); border-radius: 8px; padding: 10px 6px; text-align: center; box-shadow: 3px 3px 0 var(--ink); }
+  .mapa .n { font-family: var(--font-title); font-size: 34px; line-height: 1; display: block; }
+  .mapa .t { font-family: var(--font-sub); font-size: 12px; line-height: 1.2; display: block; margin-top: 4px; }
+  @media (max-width: 480px) { .mapa { grid-template-columns: repeat(2, 1fr); } }
+
+  .intro { padding: 20px 22px; background: rgba(255,255,255,.4); border-left: 4px solid var(--ink); border-radius: 4px; margin-bottom: 30px; }
+
+  /* paso */
+  .paso { margin: 54px 0 0; scroll-margin-top: 60px; }
+  .paso-head { text-align: center; margin-bottom: 14px; }
+  .paso-num { font-family: var(--font-sub); font-weight: 500; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--ink-soft); }
+  .paso h2 { font-family: var(--font-title); font-weight: 400; font-size: clamp(36px, 8vw, 46px); line-height: 1.08; margin: 2px 0 0; text-decoration: underline wavy var(--orange); text-underline-offset: 8px; }
+  .paso h3 { font-family: var(--font-title); font-weight: 400; font-size: 30px; margin: 26px 0 8px; }
+  .en-corto { font-family: var(--font-sub); font-size: 15px; line-height: 1.5; background: var(--yellow); border: 2px solid var(--ink); border-radius: 6px; padding: 10px 14px; margin: 0 0 18px; transform: rotate(-.4deg); }
+  .en-corto b { font-weight: 600; }
+
+  /* tarjetas */
+  .card { background: rgba(255,255,255,.55); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 20px; margin: 18px 0; position: relative; }
+  .card.tape::before { content: ''; position: absolute; top: -9px; left: 24px; width: 64px; height: 16px; background: var(--yellow); transform: rotate(-3deg); opacity: .9; }
+  .card .tag { font-family: var(--font-sub); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .ojo { border-color: var(--orange); box-shadow: 4px 4px 0 var(--orange); }
+  .ojo .tag { color: var(--orange); }
+
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  .tres .card { margin: 0; padding: 14px; box-shadow: 3px 3px 0 var(--ink); }
+  .tres h4 { font-family: var(--font-title); font-weight: 400; font-size: 28px; margin: 0 0 4px; }
+  .tres p { font-size: 19px; margin: 0; }
+  @media (max-width: 600px) { .tres { grid-template-columns: 1fr; } }
+
+  /* checklist */
+  .check { list-style: none; padding: 0; margin: 12px 0 0; }
+  .check li { margin: 0 0 8px; }
+  .check label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; padding: 8px 10px; border-radius: 6px; }
+  .check label:hover { background: rgba(255,255,255,.4); }
+  .check input { appearance: none; -webkit-appearance: none; flex: none; width: 24px; height: 24px; margin-top: 4px; border: 2.5px solid var(--ink); border-radius: 5px; background: rgba(255,255,255,.6); cursor: pointer; position: relative; }
+  .check input:checked { background: var(--green); }
+  .check input:checked::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-family: var(--font-sub); font-size: 16px; font-weight: 600; }
+  .check input:checked + span { text-decoration: line-through; text-decoration-color: var(--orange); text-decoration-thickness: 2px; opacity: .7; }
+
+  /* botones */
+  .btn { display: block; text-align: center; text-decoration: none; background: var(--yellow); color: var(--ink); font-family: var(--font-title); font-size: 28px; line-height: 1.1; padding: 14px 20px; border: 2.5px solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-.5deg); transition: transform .12s, box-shadow .12s; margin: 16px 0 6px; }
+  .btn:hover { transform: rotate(-.5deg) translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn.sec { background: #fff; font-size: 24px; }
+  .btn-note { text-align: center; font-family: var(--font-sub); font-weight: 300; font-size: 12.5px; color: var(--ink-soft); }
+
+  /* calculadora */
+  .calc .fila { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 8px 0 14px; }
+  .calc label { font-family: var(--font-sub); font-size: 12px; font-weight: 500; letter-spacing: .5px; display: block; margin-bottom: 4px; }
+  .calc input { width: 100%; font-family: var(--font-sub); font-size: 18px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); }
+  .calc .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+  .calc .res div { background: var(--paper); border: 2px dashed var(--ink-soft); border-radius: 6px; padding: 10px 4px; }
+  .calc .res b { display: block; font-family: var(--font-title); font-weight: 400; font-size: 30px; line-height: 1.1; }
+  .calc .res span { font-family: var(--font-sub); font-size: 12px; }
+  @media (max-width: 480px) { .calc .fila { grid-template-columns: 1fr; } .calc .res b { font-size: 24px; } }
+
+  /* regla de oro */
+  .oro { text-align: center; font-family: var(--font-title); font-size: clamp(32px, 7vw, 42px); line-height: 1.15; margin: 56px 0 10px; }
+  .oro span { background: var(--yellow); padding: 0 8px; box-shadow: 3px 3px 0 var(--ink); display: inline-block; transform: rotate(-1deg); }
+
+  .komu { background: var(--ink); color: var(--paper); border-radius: 10px; padding: 24px 22px; margin: 46px 0 20px; }
+  .komu h3 { font-family: var(--font-title); font-weight: 400; font-size: 34px; margin: 0 0 8px; color: var(--yellow); }
+  .komu .btn { background: var(--yellow); }
+
+  .legal { font-family: var(--font-sub); font-weight: 300; font-size: 12px; line-height: 1.6; color: var(--ink-soft); border-top: 2px dashed var(--ink-soft); padding-top: 18px; margin-top: 40px; }
+  .firma { text-align: center; font-family: var(--font-title); font-size: 30px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap" aria-hidden="true">
+  <span class="progress-label">tu avance</span>
+  <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+  <span class="progress-label" id="pct">0%</span>
+</div>
+
+<main class="container">
+
+  <header class="header">
+    <div class="kicker">La Komu · guía gratuita</div>
+    <h1>invierte en <span class="hl">4 pasos</span></h1>
+    <div class="sub">de cero a tu primera inversión, sin ser experto</div>
+  </header>
+
+  <img class="doodle" src="assets/hero-cuaderno.jpg" alt="cuaderno abierto con una lista de pasos dibujada a mano">
+
+  <nav class="mapa" aria-label="los 4 pasos">
+    <a href="#paso1"><span class="n">1</span><span class="t">elige tu broker</span></a>
+    <a href="#paso2"><span class="n">2</span><span class="t">elige qué comprar</span></a>
+    <a href="#paso3"><span class="n">3</span><span class="t">deposita seguro</span></a>
+    <a href="#paso4"><span class="n">4</span><span class="t">confirma tu compra</span></a>
+  </nav>
+
+  <section class="intro">
+    <p>esta guía no es para que inviertas perfecto, es para que inviertas por primera vez <strong>sabiendo lo que haces</strong></p>
+    <p>no necesitas saberlo todo hoy, solo seguir el orden - marca cada casilla cuando la cumplas y la barra de arriba te va diciendo cuánto te falta</p>
+    <p class="sub" style="margin:0">tu avance se guarda en este celular o compu</p>
+  </section>
+
+  <!-- ANTES DE EMPEZAR -->
+  <section class="card tape">
+    <div class="tag">antes de empezar</div>
+    <p>invertir no es apostar, y tampoco es para el dinero que vas a necesitar el próximo mes - revisa esto primero:</p>
+    <ul class="check">
+      <li><label><input type="checkbox" data-k="b1"><span>ya tengo un colchón para emergencias (idealmente 3 a 6 meses de mis gastos fijos) o lo estoy armando en paralelo</span></label></li>
+      <li><label><input type="checkbox" data-k="b2"><span>no tengo deudas de tarjeta de crédito sin pagar (esas cobran mucho más de lo que cualquier inversión te va a dar)</span></label></li>
+      <li><label><input type="checkbox" data-k="b3"><span>separé mis primeros S/100 o más, y es dinero que puedo dejar quieto varios años</span></label></li>
+    </ul>
+  </section>
+
+  <!-- PASO 1 -->
+  <section class="paso" id="paso1">
+    <div class="paso-head">
+      <div class="paso-num">paso 1 de 4</div>
+      <h2>elige un broker regulado</h2>
+    </div>
+    <p class="en-corto"><b>en corto:</b> un broker es como un banco, pero para invertir. es la app donde compras y guardas tus acciones y ETFs</p>
+
+    <img class="doodle" src="assets/celular-app.jpg" alt="celular con una app de inversiones">
+
+    <h3>qué tiene que tener</h3>
+    <div class="tres">
+      <div class="card"><h4>regulado</h4><p>supervisado por un regulador financiero. si quiebra, tus inversiones siguen siendo tuyas</p></div>
+      <div class="card"><h4>barato</h4><p>pocas o cero comisiones por comprar. cada sol en comisión es un sol que no crece</p></div>
+      <div class="card"><h4>simple</h4><p>que se entienda desde el celular y te deje comprar fracciones con poco dinero</p></div>
+    </div>
+
+    <p>yo uso <strong>XTB</strong>: está regulado, tiene app en español y según sus condiciones puedes invertir en acciones y ETFs sin comisiones hasta 100.000 dólares al mes (revisa las condiciones vigentes en su web antes de abrir tu cuenta)</p>
+
+    <div class="card">
+      <div class="tag">para abrir tu cuenta necesitas</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="p1a"><span>tu DNI (o pasaporte / carné de extranjería)</span></label></li>
+        <li><label><input type="checkbox" data-k="p1b"><span>un correo y tu celular a la mano</span></label></li>
+        <li><label><input type="checkbox" data-k="p1c"><span>10 minutos para responder unas preguntas sobre ti y tu experiencia invirtiendo</span></label></li>
+        <li><label><input type="checkbox" data-k="p1d"><span>creé mi cuenta y verifiqué mi identidad</span></label></li>
+      </ul>
+    </div>
+
+    <a class="btn" href="https://geolink.xtb.com/JEybr" target="_blank" rel="noopener sponsored">abre tu cuenta gratis en XTB</a>
+    <p class="btn-note">link de afiliado: si abres tu cuenta desde acá, apoyas al canal sin pagar nada extra</p>
+
+    <div class="card ojo">
+      <div class="tag">ojo · por qué te piden tantos datos</div>
+      <p style="margin:0">sé que tiene varios pasos, pero es por tu propia seguridad: todos los brokers regulados están obligados a verificar quién eres para evitar fraudes y lavado de dinero. abrir la cuenta no te obliga a invertir hoy</p>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="paso" id="paso2">
+    <div class="paso-head">
+      <div class="paso-num">paso 2 de 4</div>
+      <h2>elige qué vas a comprar</h2>
+    </div>
+    <p class="en-corto"><b>en corto:</b> antes de mirar qué comprar, mira cuánto riesgo aguantas. después elige algo simple y diversificado</p>
+
+    <img class="doodle" src="assets/balanza-riesgo.jpg" alt="balanza entre riesgo y tranquilidad">
+
+    <h3>primero: conoce tu perfil de riesgo</h3>
+    <p>tu perfil es cuánto te bancas ver tu dinero subir y bajar sin vender por miedo. no hay uno mejor que otro, hay uno correcto para ti</p>
+    <a class="btn sec" href="https://www.smv.gob.pe/ServicioDefensoriaInversionista/Frm_Cuestionario?data=243A402336589A21A773BCB936D723D00922FDE9C5" target="_blank" rel="noopener">haz el test gratis de la SMV</a>
+    <p class="btn-note">la Superintendencia del Mercado de Valores del Perú · toma unos 5 minutos</p>
+    <ul class="check">
+      <li><label><input type="checkbox" data-k="p2a"><span>hice el test y ya sé mi perfil (conservador, moderado o agresivo)</span></label></li>
+    </ul>
+
+    <h3>después: las 3 opciones para empezar</h3>
+    <div class="tres">
+      <div class="card"><h4>ETF</h4><p>una canasta con cientos o miles de empresas que compras como si fuera una sola acción. diversificas desde la primera compra</p></div>
+      <div class="card"><h4>acciones</h4><p>un pedacito de una sola empresa. si le va bien, ganas; si le va mal, pierdes. más riesgo por estar concentrado</p></div>
+      <div class="card"><h4>fondos</h4><p>tu dinero se junta con el de mucha gente y lo maneja un profesional. suelen cobrar más comisión que un ETF</p></div>
+    </div>
+
+    <p>si recién empiezas, un <strong>ETF global</strong> es lo más simple: por ejemplo, el Vanguard FTSE All-World te da miles de empresas de todo el mundo en una sola compra</p>
+
+    <div class="card ojo">
+      <div class="tag">ojo · lo que nadie te dice</div>
+      <p><strong>es solo un ejemplo, no una recomendación:</strong> mira si calza con tus objetivos y cuánto riesgo aguantas. diversificado no significa sin riesgo</p>
+      <p style="margin:0"><strong>compra el ETF real, no un CFD.</strong> en los brokers a veces aparecen dos versiones del mismo nombre. el CFD es un contrato para especular con el precio y no es tuyo de verdad. para invertir a largo plazo fíjate que diga «ETF» y no «CFD»</p>
+    </div>
+
+    <h3>el motivo por el que vale la pena empezar hoy</h3>
+    <img class="doodle" src="assets/bola-nieve.jpg" alt="bola de nieve creciendo cuesta abajo">
+    <p>el interés compuesto es cuando tu dinero gana, y lo que ganó también empieza a ganar. mientras antes empiezas y más constante eres, más crece - juega con tus números:</p>
+
+    <div class="card calc">
+      <div class="tag">calculadora rápida</div>
+      <div class="fila">
+        <div><label for="ci">empiezo con (S/)</label><input id="ci" type="number" inputmode="decimal" value="100" min="0"></div>
+        <div><label for="cm">pongo cada mes (S/)</label><input id="cm" type="number" inputmode="decimal" value="100" min="0"></div>
+        <div><label for="cr">rendimiento anual (%)</label><input id="cr" type="number" inputmode="decimal" value="7" min="0" max="30" step="0.5"></div>
+      </div>
+      <div class="res">
+        <div><b id="r5">-</b><span>en 5 años</span></div>
+        <div><b id="r10">-</b><span>en 10 años</span></div>
+        <div><b id="r20">-</b><span>en 20 años</span></div>
+      </div>
+      <p class="sub" style="margin:12px 0 0" id="raporte"></p>
+      <p class="sub" style="margin:6px 0 0">ejemplo ilustrativo con un rendimiento constante. en la vida real el mercado sube y baja, y nadie te puede garantizar un número</p>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="paso" id="paso3">
+    <div class="paso-head">
+      <div class="paso-num">paso 3 de 4</div>
+      <h2>deposita de manera segura</h2>
+    </div>
+    <p class="en-corto"><b>en corto:</b> pasa dinero a tu cuenta desde la sección «mi cartera» de la app, siempre a una cuenta a tu nombre</p>
+
+    <img class="doodle" src="assets/plantita-inversion.jpg" alt="plantita creciendo en una maceta con monedas">
+
+    <ul class="check">
+      <li><label><input type="checkbox" data-k="p3a"><span>entré a «mi cartera» → depositar y elegí el método (la app te muestra las opciones disponibles para Perú)</span></label></li>
+      <li><label><input type="checkbox" data-k="p3b"><span>revisé si el método que elegí cobra alguna comisión antes de confirmar</span></label></li>
+      <li><label><input type="checkbox" data-k="p3c"><span>decidí mi monto inicial</span></label>
+        <div style="padding:0 10px 0 46px">S/ <input type="text" inputmode="decimal" data-k="monto" style="width:110px;font-family:var(--font-sub);font-size:16px;border:none;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink)" aria-label="monto inicial"></div></li>
+      <li><label><input type="checkbox" data-k="p3d"><span>hice mi primer depósito y ya aparece en mi saldo</span></label></li>
+    </ul>
+
+    <div class="card ojo">
+      <div class="tag">ojo · cuidado con las estafas</div>
+      <p style="margin:0">nunca le pases dinero a una persona que te escribe «para invertir por ti», ni a cuentas que no estén a tu nombre. el depósito se hace solo desde tu app, y nadie de La Komu te va a pedir tu contraseña ni tus códigos</p>
+    </div>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="paso" id="paso4">
+    <div class="paso-head">
+      <div class="paso-num">paso 4 de 4</div>
+      <h2>confirma tu compra</h2>
+    </div>
+    <p class="en-corto"><b>en corto:</b> busca lo que elegiste en el paso 2, pon cuánto quieres invertir y confirma. listo, ya eres inversionista</p>
+
+    <ul class="check">
+      <li><label><input type="checkbox" data-k="p4a"><span>busqué el ETF o la acción por su nombre o su código y confirmé que dice «ETF» (no «CFD»)</span></label></li>
+      <li><label><input type="checkbox" data-k="p4b"><span>puse el monto que quiero invertir (puedes comprar fracciones, no necesitas una acción entera)</span></label></li>
+      <li><label><input type="checkbox" data-k="p4c"><span>revisé el resumen y confirmé la compra</span></label></li>
+    </ul>
+
+    <h3>y después de comprar</h3>
+    <div class="card">
+      <div class="tag">lo que separa a un inversionista de un apostador</div>
+      <ul class="check">
+        <li><label><input type="checkbox" data-k="p4d"><span>anoté mi inversión: fecha, monto y qué compré (en Pablo, en una hoja o en un cuaderno)</span></label></li>
+        <li><label><input type="checkbox" data-k="p4e"><span>elegí un día fijo al mes para volver a invertir (yo invierto todos los meses)</span></label></li>
+        <li><label><input type="checkbox" data-k="p4f"><span>me comprometo a revisar mi inversión máximo 1 vez al mes y a no vender por miedo cuando baje</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="oro">recuerda: <span>invertir es un proceso, no un evento</span></p>
+  <p style="text-align:center">entre escándalos y burbujas, el miedo siempre va a estar. lo que decides hoy te acompaña el resto de tu vida</p>
+
+  <section class="komu">
+    <h3>no lo hagas solo</h3>
+    <p>en La Komu aprendemos a invertir juntos, con clases en vivo cada semana y un grupo de personas que están en lo mismo que tú</p>
+    <a class="btn" href="https://www.skool.com/lakomu" target="_blank" rel="noopener">únete a La Komu</a>
+  </section>
+
+  <p class="firma">nos vemos en el camino, futuros millonarios<br><span class="sub">- rodrigo · @rodrigo.al.millon</span></p>
+
+  <footer class="legal">
+    <p>este contenido es educativo y no es una recomendación de inversión personalizada. invertir implica riesgo: el valor de tus inversiones puede subir o bajar y podrías recuperar menos de lo que pusiste. rendimientos pasados no garantizan rendimientos futuros. haz tu propia investigación y, si lo necesitas, consulta con un asesor autorizado.</p>
+    <p>colaboración pagada con XTB: el botón de XTB es un link de afiliado. las condiciones de comisiones y depósitos las define XTB y pueden cambiar; revísalas en su web.</p>
+    <p>La Komu · KOMU AI E.I.R.L. · RUC 20616368185</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var KEY = 'lakomu-invierteen4pasos-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox][data-k]'));
+  function progress() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var p = boxes.length ? Math.round(done * 100 / boxes.length) : 0;
+    document.getElementById('fill').style.width = p + '%';
+    document.getElementById('pct').textContent = p + '%';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener('change', function () { state[b.dataset.k] = b.checked; save(); progress(); });
+  });
+  var monto = document.querySelector('input[data-k=monto]');
+  if (monto) {
+    monto.value = state.monto || '';
+    monto.addEventListener('click', function (e) { e.stopPropagation(); });
+    monto.addEventListener('input', function () { state.monto = monto.value; save(); });
+  }
+  progress();
+
+  var fmt = function (n) { return 'S/ ' + Math.round(n).toLocaleString('es-PE'); };
+  function calc() {
+    var i = parseFloat(document.getElementById('ci').value) || 0;
+    var m = parseFloat(document.getElementById('cm').value) || 0;
+    var r = (parseFloat(document.getElementById('cr').value) || 0) / 100 / 12;
+    [5, 10, 20].forEach(function (y) {
+      var n = y * 12;
+      var v = r > 0 ? i * Math.pow(1 + r, n) + m * ((Math.pow(1 + r, n) - 1) / r) : i + m * n;
+      document.getElementById('r' + y).textContent = fmt(v);
+    });
+    document.getElementById('raporte').textContent = 'de eso, tú pones ' + fmt(i + m * 240) + ' en 20 años. el resto lo pone el tiempo';
+  }
+  ['ci', 'cm', 'cr'].forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
