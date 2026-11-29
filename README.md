@@ -13,6 +13,11 @@ Guías y lead magnets de La Komu, servidos desde nuestro propio servidor (VPS de
 - En el VPS solo se suben webs, porque los recursos son limitados.
 - Credenciales: bloques `dokploy` y `vps_hostinger` en `~/.config/komu/credentials.json`.
 
+## En Dokploy (desde el 29-nov-2026)
+- Proyecto «La Komu» (`9C5_NZVRr4lzdkNrKTXNt`) → aplicación `lakomu-recursos` (`aIeONyADg8sbsZ1LmqLiq`), que construye desde el repo público `github.com/rodrigo-al-millon/lakomu-recursos`, rama `main`, con el Dockerfile.
+- Dirección temporal: http://lakomu-recursos-erwr4c-5ee9cf-82-112-245-1.sslip.io/invierteen4pasos/ (sin https).
+- Para actualizar: push a `main` y Deploy en Dokploy. No hay despliegue automático (el repo no usa la app de GitHub).
+
 ## Probar en local
 ```bash
 docker build -t lakomu-recursos . && docker run --rm -p 8080:80 lakomu-recursos
