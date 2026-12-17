@@ -5,6 +5,8 @@ Guías y lead magnets de La Komu, servidos desde nuestro propio servidor (VPS de
 | ruta | qué es | origen |
 |---|---|---|
 | `/invierteen4pasos/` | guía «invierte en 4 pasos», con la estructura del reel del 28-nov y el contenido de la «Guía de cero a inversionista» de Skool | nueva, 29-nov-2026 |
+| `/boveda-tarjetas-de-credito/` | bóveda de tarjetas de crédito del Perú, link oculto para miembros (noindex) | rediseño con el sistema de lakomu.org, 17-dic-2026 |
+| `/boveda-fuentes-de-ingresos/` | bóveda de 7 negocios para una segunda fuente de ingresos, link oculto (noindex) | rediseño con el sistema de lakomu.org, 17-dic-2026 |
 | `/informe-ia/` | «Cómo invertir en la nueva era de la IA» (colaboración con XTB) | copia de `02_Adquisicion/01_Lead_Magnets/Informe_IA_XTB.html` (hoy también en como-invertir-en-la-ia.netlify.app) |
 
 ## Cómo se publica (según Rayyan)
